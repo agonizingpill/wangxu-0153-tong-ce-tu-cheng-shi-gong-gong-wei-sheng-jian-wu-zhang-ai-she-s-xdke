@@ -18,8 +18,8 @@ HTTP 先 `POST /session` 取得短期令牌，然后将 JSON 发送给 `POST /co
 
 ## 业务操作
 
-- 三角色均可用 `block-record`、`district-grid`、`path-inventory`、`reachable-columns`、`crossing-rows`、`multiple-paths`、`facility-record`、`block-facilities`、`door-options`、`slope-options`、`category-access`、`alias-search`、`inspection-record`、`facility-checks`、`wide-measurements`、`alarm-inspections`、`check-coverage`、`opening-record`、`daily-hours`、`nearby-hours`、`planned-duration`、`request-record`、`requests-nearby`、`navigation-history`、`search-access`。
-- 操作员和管理员可用 `closed-crossings`、`register-facility`、`retired-locations`、`report-inspection`、`discarded-checks`、`failed-checks`、`announce-opening`、`source-notices`、`cancelled-hours`、`shutdown-notices`、`close-interval`、`save-navigation`、`equipment-demand`、`rechecked-navigation`、`request-opening-proofs`。
+- 三角色均可用 `block-record`、`district-grid`、`path-inventory`、`reachable-columns`、`crossing-rows`、`multiple-paths`、`facility-record`、`block-facilities`、`door-options`、`slope-options`、`category-access`、`alias-search`、`inspection-record`、`facility-checks`、`wide-measurements`、`alarm-inspections`、`check-coverage`、`opening-record`、`daily-hours`、`nearby-hours`（按整段开放列名单）、`planned-duration`、`request-record`、`requests-nearby`、`navigation-history`、`search-access`、`facility-rosters`、`activity-rosters`。
+- 操作员和管理员可用 `closed-crossings`、`register-facility`、`retired-locations`、`report-inspection`、`discarded-checks`、`failed-checks`、`announce-opening`、`source-notices`、`cancelled-hours`、`shutdown-notices`、`close-interval`、`save-navigation`、`equipment-demand`、`rechecked-navigation`、`request-opening-proofs`、`issue-activity-roster`。
 - 管理员专用 `register-block`、`close-crossing`、`retire-facility`、`void-inspection`、`cancel-opening`。
 
 [值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。

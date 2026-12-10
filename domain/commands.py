@@ -1,5 +1,5 @@
 """业务命令和角色边界。"""
-from domain import block, facility, inspection, opening, request
+from domain import block, facility, inspection, opening, outing, request
 
 OPERATIONS = {
     'register-block': (block.register_block, ('admin',)),
@@ -39,6 +39,9 @@ OPERATIONS = {
     'shutdown-notices': (opening.shutdown_notices, ('operator', 'admin')),
     'cancel-opening': (opening.cancel_opening, ('admin',)),
     'close-interval': (opening.close_interval, ('operator', 'admin')),
+    'facility-rosters': (outing.facility_rosters, ('viewer', 'operator', 'admin')),
+    'activity-rosters': (outing.activity_rosters, ('viewer', 'operator', 'admin')),
+    'issue-activity-roster': (outing.issue_activity_roster, ('operator', 'admin')),
     'save-navigation': (request.save_navigation, ('operator', 'admin')),
     'request-record': (request.request_record, ('viewer', 'operator', 'admin')),
     'requests-nearby': (request.requests_nearby, ('viewer', 'operator', 'admin')),
@@ -50,7 +53,8 @@ OPERATIONS = {
 }
 
 # Business decisions must be recomputed against current revisions and controls.
-NO_REPLAY = frozenset(OPERATIONS)
+# Issuing a session is the exception: once sent, its meeting time is fixed.
+NO_REPLAY = frozenset(OPERATIONS) - outing.REPLAYABLE
 
 
 def worker_once(conn):

@@ -1,4 +1,5 @@
 """实际开放与突发暂停。"""
+from domain import outing
 from domain.inputs import fail, integer, one, rows, text
 
 
@@ -58,19 +59,7 @@ def daily_hours(conn, body, role):
 
 
 def nearby_hours(conn, body, role):
-    begin = integer(body, 'begin')
-    end = integer(body, 'end')
-
-    data = rows(
-        conn,
-        'SELECT facility,opening,end FROM openings WHERE begin<=? AND end>? ORDER BY end,facility  LIMIT 100',
-        (begin, end,),
-    )
-    return {
-        'records': data,
-        'count': len(data),
-        'truncated': len(data) == 100,
-    }
+    return outing.nearby_hours(conn, body, role)
 
 
 

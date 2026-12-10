@@ -20,8 +20,17 @@ class BusinessTests(ScenarioCase):
         self.assertEqual(response['count'], 1)
 
     def test_nearby_hours(self):
-        response = self.call('nearby-hours', {'begin': 22, 'end': 22}, role='viewer')
+        response = self.call('nearby-hours', {'begin': 22, 'end': 23}, role='viewer')
         self.assertEqual(response['count'], 1)
+
+    def test_nearby_hours_requires_a_full_window(self):
+        response = self.call('nearby-hours', {'begin': 90, 'end': 91}, role='viewer')
+        self.assertEqual(response['count'], 0)
+        response = self.call('nearby-hours', {'begin': 60, 'end': 91}, role='viewer')
+        self.assertEqual(response['count'], 0)
+        response = self.call('nearby-hours', {'begin': 60, 'end': 90}, role='viewer')
+        self.assertEqual(response['count'], 1)
+        self.rejected(400, 'nearby-hours', {'begin': 30, 'end': 30}, role='viewer', code='slot_range')
 
     def test_source_notices(self):
         response = self.call('source-notices', {'source': 'municipal-office'}, role='operator')
